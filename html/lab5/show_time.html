@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Текущее время</title>
+</head>
+<body>
+    <p>К счастью, получилось узнать точное время =)</p>
+    <p>Текущее время: <span id="time"></span></p> 
+</body>
+<script>
+  const now = new Date();
+  document.getElementById('time').textContent = now.toLocaleTimeString('ru-RU');
+</script>
+</html>

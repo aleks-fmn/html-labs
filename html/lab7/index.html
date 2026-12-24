@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание форм</title>
+</head>
+<body>
+    <h2>Текстовое поле</h2>
+    <form>
+        <h3>Введи текст
+            <textarea name="ключевое слово" rows=5 cols=30>Область для ввода текста
+            </textarea>
+        </h3>
+        <input type="reset" value="очистка">
+    </form>
+
+    <h2>Выпадающий список</h2>
+    <p>Выберите:
+        <select size=1>
+            <option selected value=1> Первый </option>
+            <option value=2>Второй </option>
+            <option value=3>Третий </option>
+            <option value=4>Четвертый </option>
+        </select>
+    </p>
+
+    <h2>Управляющие поля</h2>
+    <p>
+        <form action="URL" method="post">
+            <label for="firstname">Имя: </label>
+            <input type="text" id="firstname"><br>
+
+            <label for="lastname">Фамилия: </label>
+            <input type="text" id="lastname"><br>
+
+            <label for="email">e-mail: </label>
+            <input type="text" id="email"><br>
+
+            <input type="radio" name="sex" value="Мужской">Мужской<br>
+
+            <input type="radio" name="sex" value="Женский">Женский<br>
+            
+            <input type="submit" value="Отправить"> <input type="reset">
+        </form>
+    </p>
+</body>
+</html>
