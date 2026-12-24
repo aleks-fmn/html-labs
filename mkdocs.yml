@@ -1,10 +1,17 @@
 site_name: Практическое задание 2
+site_url: https://aleks-fmn.github.io/html-labs/
 
 nav:
   - Главная: index.md
   - ЛР №2.5:
       - Описание и отчёт: lab5.md
-      - HTML-страница: html/lab6.html
+      - HTML-страница: html/lab5/index.html
   - ЛР №2.6:
       - Описание и отчёт: lab6.md
-      - HTML-страница: html/lab6.html
+      - HTML-страница: html/lab6/lab6.html
+  - ЛР №2.7:
+      - Описание и отчёт: lab7.md
+      - HTML-страница: html/lab7/lab7.html
+
+
+
