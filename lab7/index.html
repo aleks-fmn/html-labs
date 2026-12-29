@@ -182,9 +182,202 @@
 <h4 id="_2">Ответ на вопросы:</h4>
 <ol>
 <li>Что такое формы? Для чего они используются?</li>
+</ol>
+<p><strong>Форма</strong> — это интерактивный элемент веб-страницы, созданный тегом <code>&lt;form&gt;</code>, который собирает данные от пользователя и отправляет их на сервер для обработки (или обрабатывает на клиенте с помощью JavaScript).</p>
+<p>Как устроена отправка:</p>
+<pre><code class="language-html">&lt;form action=&quot;/submit&quot; method=&quot;post&quot;&gt;
+  &lt;!-- здесь находятся элементы управления --&gt;
+&lt;/form&gt;
+</code></pre>
+<ul>
+<li><code>action</code> — адрес, куда отправляются данные (URL серверного скрипта);</li>
+<li><code>method</code> — способ отправки: <code>GET</code> (данные в адресной строке) или <code>POST</code> (в теле запроса, безопаснее для паролей и больших объёмов).</li>
+</ul>
+<p>Зачем формы нужны:
+- регистрация и авторизация (логин, пароль);
+- поиск по сайту;
+- заказы в интернет-магазинах, корзина, оформление доставки и оплаты;
+- обратная связь: комментарии, отзывы, контактные формы;
+- опросы, анкеты, фильтры товаров в каталоге;
+- загрузка файлов на сервер.</p>
+<ol>
 <li>Какие элементы форм вы знаете? Как их создать?</li>
+</ol>
+<p>Основные элементы и теги для их создания:</p>
+<table>
+<thead>
+<tr>
+<th>Элемент</th>
+<th>Тег</th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Текстовое поле</td>
+<td><code>&lt;input type="text"&gt;</code></td>
+<td>короткий ввод: имя, логин</td>
+</tr>
+<tr>
+<td>Поле пароля</td>
+<td><code>&lt;input type="password"&gt;</code></td>
+<td>ввод скрыт точками</td>
+</tr>
+<tr>
+<td>Число, e-mail, телефон</td>
+<td><code>&lt;input type="number"&gt;</code>, <code>type="email"</code>, <code>type="tel"</code></td>
+<td>ввод с валидацией браузера</td>
+</tr>
+<tr>
+<td>Чекбокс</td>
+<td><code>&lt;input type="checkbox"&gt;</code></td>
+<td>множественный выбор («согласен с условиями»)</td>
+</tr>
+<tr>
+<td>Радиокнопка</td>
+<td><code>&lt;input type="radio"&gt;</code></td>
+<td>выбор одного варианта из группы</td>
+</tr>
+<tr>
+<td>Кнопка отправки</td>
+<td><code>&lt;input type="submit"&gt;</code> или <code>&lt;button type="submit"&gt;</code></td>
+<td>отправка формы</td>
+</tr>
+<tr>
+<td>Кнопка обычная</td>
+<td><code>&lt;button type="button"&gt;</code></td>
+<td>действия через JavaScript</td>
+</tr>
+<tr>
+<td>Кнопка сброса</td>
+<td><code>&lt;input type="reset"&gt;</code></td>
+<td>очистить поля формы</td>
+</tr>
+<tr>
+<td>Многострочный текст</td>
+<td><code>&lt;textarea&gt;&lt;/textarea&gt;</code></td>
+<td>комментарий, сообщение</td>
+</tr>
+<tr>
+<td>Выпадающий список</td>
+<td><code>&lt;select&gt;</code> с пунктами <code>&lt;option&gt;</code></td>
+<td>выбор из списка (страна, город)</td>
+</tr>
+<tr>
+<td>Список с множественным выбором</td>
+<td><code>&lt;select multiple&gt;</code></td>
+<td>несколько вариантов сразу</td>
+</tr>
+<tr>
+<td>Загрузка файла</td>
+<td><code>&lt;input type="file"&gt;</code></td>
+<td>прикрепление файла</td>
+</tr>
+<tr>
+<td>Даты</td>
+<td><code>&lt;input type="date"&gt;</code>, <code>type="time"</code>, <code>type="datetime-local"</code></td>
+<td>выбор даты и времени</td>
+</tr>
+<tr>
+<td>Ползунок</td>
+<td><code>&lt;input type="range"&gt;</code></td>
+<td>числовое значение в диапазоне</td>
+</tr>
+<tr>
+<td>Цвет</td>
+<td><code>&lt;input type="color"&gt;</code></td>
+<td>выбор цвета</td>
+</tr>
+<tr>
+<td>Скрытое поле</td>
+<td><code>&lt;input type="hidden"&gt;</code></td>
+<td>передаёт данные без отображения</td>
+</tr>
+<tr>
+<td>Надпись к полю</td>
+<td><code>&lt;label&gt;</code></td>
+<td>подпись, связанная с полем через <code>for</code>/<code>id</code></td>
+</tr>
+<tr>
+<td>Группировка</td>
+<td><code>&lt;fieldset&gt;</code> и <code>&lt;legend&gt;</code></td>
+<td>объединение элементов и их заголовок</td>
+</tr>
+</tbody>
+</table>
+<p>Пример простой формы регистрации:</p>
+<pre><code class="language-html">&lt;form action=&quot;/register&quot; method=&quot;post&quot;&gt;
+  &lt;label for=&quot;name&quot;&gt;Имя:&lt;/label&gt;
+  &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; required&gt;
+
+  &lt;label for=&quot;email&quot;&gt;E-mail:&lt;/label&gt;
+  &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;
+
+  &lt;label for=&quot;pass&quot;&gt;Пароль:&lt;/label&gt;
+  &lt;input type=&quot;password&quot; id=&quot;pass&quot; name=&quot;password&quot; minlength=&quot;8&quot;&gt;
+
+  &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;agree&quot; required&gt; Согласен с условиями&lt;/label&gt;
+
+  &lt;input type=&quot;radio&quot; name=&quot;plan&quot; value=&quot;free&quot;&gt; Free
+  &lt;input type=&quot;radio&quot; name=&quot;plan&quot; value=&quot;pro&quot;&gt; Pro
+
+  &lt;select name=&quot;city&quot;&gt;
+    &lt;option value=&quot;minsk&quot;&gt;Минск&lt;/option&gt;
+    &lt;option value=&quot;grodno&quot;&gt;Гродно&lt;/option&gt;
+  &lt;/select&gt;
+
+  &lt;button type=&quot;submit&quot;&gt;Зарегистрироваться&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+<p>Важные атрибуты:
+- <code>name</code> (имя поля — под ним данные уйдут на сервер);
+- <code>value</code> (значение по умолчанию);
+- <code>placeholder</code> (подсказка внутри поля);
+- <code>required</code> (обязательное поле);
+- <code>checked</code> (выбранная радиокнопка/чекбокс по умолчанию);
+- <code>min</code>/<code>max</code> (границы для чисел и дат).</p>
+<ol>
 <li>Какие элементы форм чаще всего встречаются на сайтах (и на каких)?</li>
-</ol></div>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Тип сайта</th>
+<th>Типичные элементы форм</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Поисковики</strong> (Google, Яндекс)</td>
+<td>одно текстовое поле + кнопка поиска</td>
+</tr>
+<tr>
+<td><strong>Соцсети</strong> (VK, Telegram)</td>
+<td>текстовые поля для сообщений и постов, кнопка отправки, загрузка файлов</td>
+</tr>
+<tr>
+<td><strong>Интернет-магазины</strong> (Ozon, Wildberries)</td>
+<td>поиск, чекбоксы и радиокнопки для фильтров, выпадающие списки (размер, количество), кнопка «В корзину», поля адреса и оплаты при заказе</td>
+</tr>
+<tr>
+<td><strong>Блоги и новостные сайты</strong></td>
+<td>поле комментария (<code>textarea</code>), чекбокс «я не робот», подписка на рассылку по e-mail</td>
+</tr>
+<tr>
+<td><strong>Банки и финансы</strong></td>
+<td>поля логина/пароля, дата (<code>type="date"</code>), маски ввода для карт и телефонов, капча</td>
+</tr>
+<tr>
+<td><strong>Корпоративные сайты</strong></td>
+<td>контактная форма: имя, телефон, e-mail, textarea для сообщения, кнопка «Отправить»</td>
+</tr>
+<tr>
+<td><strong>Сервисы бронирования</strong> (отели, билеты)</td>
+<td>календарь дат, выпадающие списки (город, число гостей), ползунки цены</td>
+</tr>
+</tbody>
+</table>
+<p>Самые распространённые элементы на сайтах в целом — это текстовые поля (<code>text</code>), кнопка отправки (<code>submit</code>/<code>button</code>), чекбоксы, радиокнопки и выпадающие списки (<code>select</code>); реже встречаются ползунки, <code>color</code> и <code>range</code> — обычно в настройках и фильтрах.</p></div>
             </div>
         </div>
 
