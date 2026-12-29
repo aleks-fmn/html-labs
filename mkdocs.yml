@@ -1,6 +1,10 @@
 site_name: Практическое задание 2
 site_url: https://aleks-fmn.github.io/html-labs/
 
+theme:
+  name: mkdocs
+  language: ru
+
 nav:
   - Главная: index.md
   - ЛР №2.5:
