@@ -181,14 +181,14 @@
 <p><img alt="" src="../images/lab7-fields.png" /></p>
 <h4 id="_2">Ответ на вопросы:</h4>
 <ol>
-<li>Что такое формы? Для чего они используются?</li>
-</ol>
+<li>
+<p>Что такое формы? Для чего они используются?</p>
 <p><strong>Форма</strong> — это интерактивный элемент веб-страницы, созданный тегом <code>&lt;form&gt;</code>, который собирает данные от пользователя и отправляет их на сервер для обработки (или обрабатывает на клиенте с помощью JavaScript).</p>
 <p>Как устроена отправка:</p>
-<pre><code class="language-html">&lt;form action=&quot;/submit&quot; method=&quot;post&quot;&gt;
-  &lt;!-- здесь находятся элементы управления --&gt;
-&lt;/form&gt;
-</code></pre>
+<p><code>html
+&lt;form action="/submit" method="post"&gt;
+&lt;!-- здесь находятся элементы управления --&gt;
+&lt;/form&gt;</code></p>
 <ul>
 <li><code>action</code> — адрес, куда отправляются данные (URL серверного скрипта);</li>
 <li><code>method</code> — способ отправки: <code>GET</code> (данные в адресной строке) или <code>POST</code> (в теле запроса, безопаснее для паролей и больших объёмов).</li>
@@ -200,9 +200,9 @@
 - обратная связь: комментарии, отзывы, контактные формы;
 - опросы, анкеты, фильтры товаров в каталоге;
 - загрузка файлов на сервер.</p>
-<ol>
-<li>Какие элементы форм вы знаете? Как их создать?</li>
-</ol>
+</li>
+<li>
+<p>Какие элементы форм вы знаете? Как их создать?</p>
 <p>Основные элементы и теги для их создания:</p>
 <table>
 <thead>
@@ -306,29 +306,24 @@
 </tbody>
 </table>
 <p>Пример простой формы регистрации:</p>
-<pre><code class="language-html">&lt;form action=&quot;/register&quot; method=&quot;post&quot;&gt;
-  &lt;label for=&quot;name&quot;&gt;Имя:&lt;/label&gt;
-  &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; required&gt;
-
-  &lt;label for=&quot;email&quot;&gt;E-mail:&lt;/label&gt;
-  &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;
-
-  &lt;label for=&quot;pass&quot;&gt;Пароль:&lt;/label&gt;
-  &lt;input type=&quot;password&quot; id=&quot;pass&quot; name=&quot;password&quot; minlength=&quot;8&quot;&gt;
-
-  &lt;label&gt;&lt;input type=&quot;checkbox&quot; name=&quot;agree&quot; required&gt; Согласен с условиями&lt;/label&gt;
-
-  &lt;input type=&quot;radio&quot; name=&quot;plan&quot; value=&quot;free&quot;&gt; Free
-  &lt;input type=&quot;radio&quot; name=&quot;plan&quot; value=&quot;pro&quot;&gt; Pro
-
-  &lt;select name=&quot;city&quot;&gt;
-    &lt;option value=&quot;minsk&quot;&gt;Минск&lt;/option&gt;
-    &lt;option value=&quot;grodno&quot;&gt;Гродно&lt;/option&gt;
-  &lt;/select&gt;
-
-  &lt;button type=&quot;submit&quot;&gt;Зарегистрироваться&lt;/button&gt;
-&lt;/form&gt;
-</code></pre>
+<p>```html
+<form action="/register" method="post">
+<label for="name">Имя:</label>
+<input type="text" id="name" name="name" required></p>
+<p><label for="email">E-mail:</label>
+<input type="email" id="email" name="email" required></p>
+<p><label for="pass">Пароль:</label>
+<input type="password" id="pass" name="password" minlength="8"></p>
+<p><label><input type="checkbox" name="agree" required> Согласен с условиями</label></p>
+<p><input type="radio" name="plan" value="free"> Free
+<input type="radio" name="plan" value="pro"> Pro</p>
+<p><select name="city">
+    <option value="minsk">Минск</option>
+    <option value="grodno">Гродно</option>
+</select></p>
+<p><button type="submit">Зарегистрироваться</button>
+</form>
+```</p>
 <p>Важные атрибуты:
 - <code>name</code> (имя поля — под ним данные уйдут на сервер);
 - <code>value</code> (значение по умолчанию);
@@ -336,9 +331,9 @@
 - <code>required</code> (обязательное поле);
 - <code>checked</code> (выбранная радиокнопка/чекбокс по умолчанию);
 - <code>min</code>/<code>max</code> (границы для чисел и дат).</p>
-<ol>
-<li>Какие элементы форм чаще всего встречаются на сайтах (и на каких)?</li>
-</ol>
+</li>
+<li>
+<p>Какие элементы форм чаще всего встречаются на сайтах (и на каких)?</p>
 <table>
 <thead>
 <tr>
@@ -377,7 +372,9 @@
 </tr>
 </tbody>
 </table>
-<p>Самые распространённые элементы на сайтах в целом — это текстовые поля (<code>text</code>), кнопка отправки (<code>submit</code>/<code>button</code>), чекбоксы, радиокнопки и выпадающие списки (<code>select</code>); реже встречаются ползунки, <code>color</code> и <code>range</code> — обычно в настройках и фильтрах.</p></div>
+<p>Самые распространённые элементы на сайтах в целом — это текстовые поля (<code>text</code>), кнопка отправки (<code>submit</code>/<code>button</code>), чекбоксы, радиокнопки и выпадающие списки (<code>select</code>); реже встречаются ползунки, <code>color</code> и <code>range</code> — обычно в настройках и фильтрах.</p>
+</li>
+</ol></div>
             </div>
         </div>
 
